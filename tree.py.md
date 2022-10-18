@@ -4,7 +4,7 @@ This module contains functions to parse the original data, apply a safety margin
 
 Two waypoints/nodes are classified as either `start` or `target`. The `start` node will be the drone's current position at the time the message regarding `R` is received via QR code. This message will also contain something along the lines of "rejoin the route at waypoint X," which is the `target`.
 
-Currently, the data is in a `.csv` for testing purposes, however this will likely need to be updated to take the data as given by the QR code and parsing it to create the valid dictionary that is used everywhere else, with the general structure of `{'waypoint_name': (x, y, type_of_node)}`.
+Currently, the data is in a `.csv` for testing purposes, however this will likely need to be updated to take the data as given by the QR code and parsing it to create the valid dictionary that is used everywhere else, with the general structure of `{'waypoint_name': (x, y, type_of_node)}`. An example for the format of the `.csv` used currently is available [here.](https://github.com/wrongsyntax/AStar/blob/main/data.csv)
 
 ## Dependencies
 The modules `csv` and `itertools` are built-ins.
@@ -20,7 +20,7 @@ Parses the given `.csv` file so the data is more easily accessible later on. Ski
 
 
 #### parameters
-`filename <str>`: Input .csv file with the header "waypoint_name, x_position, y_position, type".
+`filename <str>`: Input .csv file with the header "waypoint_name, x_position, y_position, type". See [an example.](https://github.com/wrongsyntax/AStar/blob/main/data.csv)
 
 #### returns
 A dictionary that stores each 'waypoint_name' as the key and a tuple (x_pos: int, y_pos: int, classification: string) as the value.
