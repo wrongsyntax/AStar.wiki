@@ -9,7 +9,7 @@ Currently, the data is in a `.csv` for testing purposes, however this will likel
 ## Dependencies
 The modules `csv` and `itertools` are built-ins.
 
-`sympy` is required so that `Polygon`s and `Segment`s can be created and used to check for valid connections between nodes that don't pass through `R`.
+`sympy` is required so that `Polygon` and `Segment` objects can be created and used to check for valid connections between nodes that don't pass through `R`.
 
 ## Functions
 
