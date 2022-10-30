@@ -23,7 +23,7 @@ Parses the given `.csv` file so the data is more easily accessible later on. Ski
 `filename <str>`: Input .csv file with the header "waypoint_name, x_position, y_position, type". See [an example.](https://github.com/wrongsyntax/AStar/blob/main/data.csv)
 
 #### returns
-A dictionary that stores each 'waypoint_name' as the key and a tuple (x_pos: int, y_pos: int, classification: string) as the value.
+A dictionary that stores each 'waypoint_name' as the key and a tuple (x_pos: float, y_pos: float, classification: string) as the value.
 
 ***
 ### create_safe_waypoints(nodes, margin)
@@ -39,18 +39,35 @@ Currently, this function does not check that the region scaled by `margin` is no
 `margin <float>`: Factor to scale the restricted region by to provide a safety margin so the drone doesn't accidentally enter the restricted region. The default value for this is `1.3` right now but this will likely have to be updated according to real-world tests.
 
 #### returns
-A dictionary containing each waypoint name and its corresponding safe waypoint. Also returns the `restricted_region` polygon for later use since the original `restricted_region` is the one that needs to be checked for intersection between the lines drawn between any two nodes (with the safety margin applied).
+A dictionary containing each waypoint name and its corresponding safe waypoint. Also returns the `restricted_region` polygon for later use since the original `restricted_region` is the one that needs to be checked for intersection between the lines drawn between any two nodes (with the safety margin applied). Returns the `safe_region` as well in case valid paths need to avoid being too close to the `restricted_region` as per the safety margin.
 
 ***
 ### find_valid_connections(safe_waypoints, restricted_region)
 [Source](https://github.com/wrongsyntax/AStar/blob/main/tree.py#L71)
 
-Finds all connections between any two nodes in the given data that don't intersect `R`.
+Finds all connections between any two nodes in the given data that don't intersect `R`. Also has the option to set `intersect_safe` to True, which will ensure that the paths drawn between nodes always respect the safety_margin, so no path goes too close to `R`.
 
 #### parameters
 `safe_waypoints <dict>`: A dictionary of waypoints and their names that has the safety margin applied. This comes from `create_safe_waypoints()`.
 
 `restricted_region <sympy.Polygon>`: The region bounded by the 'obstacle' waypoints that must be avoided. This was also created in `create_safe_waypoints()` and so is reused here.
 
+`safe_region <sympy.Polygon>`: The safe region created by scaling the restricted region. The same one that is returned by `create_safe_waypoints()`.
+
+`intersect_safe <bool>`: Whether to maintain safety margin on paths between nodes. True maintains margin.
+
 #### returns
-A list containing every two points that can be connected without intersecting the restricted region. Each pair of points is a tuple containing the names of the first and second waypoint that can be connected.
+A list containing every two points that can be connected without intersecting the restricted region. Each pair of points is a tuple containing the names of the parent and child waypoint that can be connected. Also returns a version with just the coordinates for easier use later on.
+
+***
+### generate_tree(connections_names, connections_coords)
+
+Generate the final tree to be used by the pathfinding algorithm.
+
+#### parameters
+`connections_coords <list[tuples]>`: A list of tuples with node coordinates.
+
+`connections_names <list[tuples]>`: Currently a list of tuples with node names (parent, child). Used for debugging/visualization purposes.
+
+#### returns
+A dictionary containing each node and all nodes that can be reached through that node. Returns two dicts, one using node names for readability/debugging, and one using coordinates for later use. Both dictionaries are undirected.
