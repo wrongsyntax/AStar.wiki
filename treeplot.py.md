@@ -8,6 +8,9 @@ This script generates a plot using `matplotlib` visualizing all of the original 
 
 `tree` is required to call all necessary functions for getting/generating data.
 
+## Functions
+None.
+
 ## Notes
 Two parameters are set after the imports for easy access to changing those values:
 
