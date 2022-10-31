@@ -42,7 +42,7 @@ Currently, this function does not check that the region scaled by `margin` is no
 A dictionary containing each waypoint name and its corresponding safe waypoint. Also returns the `restricted_region` polygon for later use since the original `restricted_region` is the one that needs to be checked for intersection between the lines drawn between any two nodes (with the safety margin applied). Returns the `safe_region` as well in case valid paths need to avoid being too close to the `restricted_region` as per the safety margin.
 
 ***
-### find_valid_connections(safe_waypoints, restricted_region)
+### find_valid_connections(safe_waypoints, restricted_region, safe_region, intersect_safe)
 [Source](https://github.com/wrongsyntax/AStar/blob/main/tree.py#L71)
 
 Finds all connections between any two nodes in the given data that don't intersect `R`. Also has the option to set `intersect_safe` to True, which will ensure that the paths drawn between nodes always respect the safety_margin, so no path goes too close to `R`.
