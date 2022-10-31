@@ -54,7 +54,7 @@ Finds all connections between any two nodes in the given data that don't interse
 
 `safe_region <sympy.Polygon>`: The safe region created by scaling the restricted region. The same one that is returned by `create_safe_waypoints()`.
 
-`intersect_safe <bool>`: Whether to maintain safety margin on paths between nodes. True maintains margin.
+`intersect_safe <bool>`: Whether to maintain safety margin on paths between nodes. If True, paths are allowed to be closer to the restricted region than the safe waypoints are. If False, The valid paths must also respect the safety margin.
 
 #### returns
 A list containing every two points that can be connected without intersecting the restricted region. Each pair of points is a tuple containing the names of the parent and child waypoint that can be connected. Also returns a version with just the coordinates for easier use later on.
