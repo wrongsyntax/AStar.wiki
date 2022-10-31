@@ -1,4 +1,5 @@
 # `tree.py`
+[Source](https://github.com/wrongsyntax/AStar/blob/main/tree.py)
 
 This module contains functions to parse the original data, apply a safety margin onto the `restricted region (R)`, find valid connections between waypoints that don't pass through `R`, and generate a dictionary based `tree` that can be used by the A* algorithm to find the most efficient route around `R`.
 
