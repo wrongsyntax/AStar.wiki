@@ -8,4 +8,9 @@ This A* implementation is specifically for use with an autonomous quadcopter tha
 
 # Documentation
 
+### Main scripts/modules
 - [tree.py](https://github.com/wrongsyntax/AStar/wiki/tree.py)
+
+### Auxiliary scripts
+- [treeplot.py](https://github.com/wrongsyntax/AStar/wiki/treeplot.py)
+- [datagen.py](https://github.com/wrongsyntax/AStar/wiki/datagen.py)
